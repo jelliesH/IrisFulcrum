@@ -1,0 +1,32 @@
+# Node
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# Build outputs
+out/
+dist/
+*.local
+
+# Electron packaged apps
+*.exe
+*.app
+*.dmg
+*.msi
+*.blockmap
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# WorkBuddy / Agent scratch
+.workbuddy/
