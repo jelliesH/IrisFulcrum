@@ -2,6 +2,7 @@ import { execFileSync } from "child_process";
 import { existsSync, statSync } from "fs";
 import { isAbsolute, join } from "path";
 import { HIDDEN_SUBPROCESS_OPTIONS } from "./process-options";
+import { irisDebug, irisWarn } from "./iris-log";
 
 export interface HermesRuntime {
   kind: "legacy" | "managed";
@@ -106,7 +107,8 @@ export function resolveHermesRuntime(
         cliPrefix: command.slice(1),
         available: true,
       };
-    } catch {
+    } catch (error) {
+      irisWarn("runtime", "托管启动器解析失败，回退到内置/传统运行时", { launcher, error });
       return unavailable;
     }
   }
@@ -122,6 +124,7 @@ export function resolveHermesRuntime(
     regularFile(bundledPython) &&
     regularFile(join(repo, "hermes_cli", "main.py"))
   ) {
+    irisDebug("runtime", "使用内置便携 Python", { python: bundledPython });
     return {
       kind: "legacy",
       python: bundledPython,

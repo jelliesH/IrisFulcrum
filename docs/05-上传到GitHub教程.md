@@ -131,9 +131,15 @@ gh auth login
 
 ## 第 5 步：验证
 
-刷新你的 GitHub 仓库页面，应该能看到 `README.md`、`app/`、`docs/`、`patches/`、`brand-assets/` 全部上传成功，README 内容正常显示。
+刷新你的 GitHub 仓库页面，应该能看到 `README.md`、`app/`、`agent-bundle/`、`scripts/`、`docs/`、`brand-assets/` 全部上传成功，README 内容正常显示。
 
-检查文件数：仓库应有 **1300+ 个文件**。如果明显偏少，多半是某个大目录被 `.gitignore` 排除了，回到第 3 步用 `git status` 核对。
+检查文件数：仓库应有 **9000+ 个文件**（`app/` 约 1300 + `agent-bundle/` 源码约 8000）。
+如果明显偏少，多半是某个大目录被 `.gitignore` 排除了，回到第 3 步用 `git status` 核对。
+
+> 注意：`agent-bundle/hermes-home/git/` 和 `.../hermes-agent/tools/python/` 这两个二进制运行时目录
+> 被 `.gitignore` 排除，不会上传（单个 DLL 超 100MB，GitHub 不允许）。
+> 这是**故意的**——别人 clone 后按 README 跑一次 `python scripts/prepare-offline-runtime.py` 就能拉回来。
+> 如果你发现这两个目录里有文件被误跟踪，用 `git rm -r --cached` 移除。
 
 ---
 

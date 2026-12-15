@@ -30,9 +30,9 @@ Iris Fulcrum  ——  离线版使用说明（先看这个）
    resources\agent-bundle\     离线 Agent（Python 3.14 + 全部依赖 + 技能）
      └ hermes-home\            运行数据目录（会话、日志、配置）
 
-6) 出问题看哪里
-   resources\agent-bundle\hermes-home\logs\gateway.log
-   resources\agent-bundle\hermes-home\logs\agent.log
+6) 出问题看哪里（把这两个日志文件发给维护者）
+   主程序：  %APPDATA%\iris-fulcrum\logs\iris-fulcrum.log
+   Agent：   resources\agent-bundle\hermes-home\logs\iris-agent.log
 
 更详细说明见 docs\ 目录：
    01-软件介绍.md

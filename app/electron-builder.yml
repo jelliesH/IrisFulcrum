@@ -22,10 +22,14 @@ files:
 asarUnpack:
   - resources/**
   - node_modules/better-sqlite3/prebuilds/*.node
-# [Iris Fulcrum] Self-contained agent runtime shipped beside the app so the
-# Windows build runs fully offline: resources/agent-bundle/hermes-home.
+# [Iris Fulcrum] Self-contained agent runtime, versioned in this repository at
+# agent-bundle/ (see README "项目结构"). It ships beside the app so the Windows
+# build runs fully offline: resources/agent-bundle/hermes-home.
+# agent-bundle/ contains the agent SOURCE (git-tracked); the binary runtimes
+# (hermes-agent/tools/python, git) are fetched by scripts/prepare-offline-runtime.py
+# and are git-ignored. Run that script once before building.
 extraResources:
-  - from: ../iris-brand/bundle
+  - from: ../agent-bundle
     to: agent-bundle
     filter:
       - "**/*"

@@ -30,3 +30,17 @@ Thumbs.db
 
 # WorkBuddy / Agent scratch
 .workbuddy/
+
+# --- Offline agent binary runtimes -----------------------------------------
+# agent-bundle/ holds the agent SOURCE (git-tracked, fully maintainable here).
+# These three upstream binaries are fetched by scripts/prepare-offline-runtime.py
+# and are NOT committed (size + GitHub 100MB per-file limit). Re-run that script
+# to recreate a buildable tree after a fresh clone.
+.runtime-cache/
+agent-bundle/hermes-home/git/
+agent-bundle/hermes-home/hermes-agent/tools/python/
+# Keep the .env template, never commit a real local key.
+agent-bundle/hermes-home/.env
+
+# Build output of scripts/build-portable.py (the offline zip is large).
+release/

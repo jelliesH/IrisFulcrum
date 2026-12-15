@@ -44,6 +44,7 @@ import {
   INSTALLER_VERIFICATION_FAILED,
   verifiedInstallerCommand,
 } from "./installer-download";
+import { irisDebug, irisInfo, irisWarn } from "./iris-log";
 
 const IS_WINDOWS = process.platform === "win32";
 
@@ -96,12 +97,16 @@ function portableBundledHome(): string | null {
   const appPath = app?.getAppPath?.();
   if (appPath) candidates.push(join(appPath, "agent-bundle", "hermes-home"));
   for (const dir of candidates) {
-    if (
-      existsSync(join(dir, "hermes-agent", "tools", "python", "python.exe")) &&
-      existsSync(join(dir, "hermes-agent", "hermes_cli", "main.py"))
-    ) {
+    const python = join(dir, "hermes-agent", "tools", "python", "python.exe");
+    const cli = join(dir, "hermes-agent", "hermes_cli", "main.py");
+    if (existsSync(python) && existsSync(cli)) {
+      irisInfo("installer", "使用内置离线 Agent home", { home: dir, python });
       return dir;
     }
+    irisDebug("installer", "离线 Agent home 候选不完整", { dir, python: existsSync(python), cli: existsSync(cli) });
+  }
+  if (candidates.length) {
+    irisWarn("installer", "未找到可用的内置 Agent home，可能回退到联网安装流程", { candidates });
   }
   return null;
 }
@@ -225,6 +230,13 @@ export const HERMES_HOME =
 export const HERMES_REPO = join(HERMES_HOME, "hermes-agent");
 export const HERMES_VENV = join(HERMES_REPO, "venv");
 let hermesRuntime = resolveHermesRuntime(HERMES_HOME);
+irisInfo("installer", "Agent 运行时解析完成", {
+  home: HERMES_HOME,
+  kind: hermesRuntime.kind,
+  python: hermesRuntime.python,
+  available: hermesRuntime.available,
+  error: hermesRuntime.error,
+});
 // Live bindings change after install/update so consumers don't keep a removed
 // PM Python generation or the pre-install legacy fallback for the whole app run.
 export let HERMES_PYTHON = hermesRuntime.python;
@@ -235,6 +247,12 @@ export const HERMES_AUTH_FILE = join(HERMES_HOME, "auth.json");
 
 export function refreshHermesRuntime(): void {
   hermesRuntime = resolveHermesRuntime(HERMES_HOME);
+  irisInfo("installer", "Agent 运行时已刷新", {
+    kind: hermesRuntime.kind,
+    python: hermesRuntime.python,
+    available: hermesRuntime.available,
+    error: hermesRuntime.error,
+  });
   HERMES_PYTHON = hermesRuntime.python;
   HERMES_SCRIPT = hermesRuntime.script;
   _cachedVersion = null;

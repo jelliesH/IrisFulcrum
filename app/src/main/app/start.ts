@@ -21,6 +21,7 @@ import { setGatewayPromptParent } from "../gatewayPrompt";
 import { showChatContextMenu } from "./context-menu";
 import { buildMenu } from "./menu";
 import { setupUpdater } from "./updater";
+import { irisError, irisInfo } from "../iris-log";
 
 const APP_NAME = process.env.HERMES_DESKTOP_APP_NAME?.trim() || "Iris Fulcrum";
 const OPEN_DEVTOOLS_ON_START =
@@ -33,11 +34,15 @@ const activeRuns = new Map<string, () => void>();
 export function startMainProcess(): void {
   process.on("uncaughtException", (err) => {
     console.error("[MAIN UNCAUGHT]", err);
+    irisError("main", "未捕获异常", err);
   });
 
   process.on("unhandledRejection", (reason) => {
     console.error("[MAIN UNHANDLED REJECTION]", reason);
+    irisError("main", "未处理的 Promise 拒绝", reason);
   });
+
+  irisInfo("main", "主进程初始化", { appName: APP_NAME });
 
   registerIpcHandlers({
     activeRuns,
