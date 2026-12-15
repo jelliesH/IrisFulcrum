@@ -12,13 +12,12 @@
 
 Iris Fulcrum 是 [fathah/hermes-desktop](https://github.com/fathah/hermes-desktop) v0.7.9（MIT）的**源码 fork**。
 
-**维护方式：直接改源码，改动进 git。** 品牌名、图标、离线逻辑、日志等全部是源码级改动——
-没有"下载社区版再跑脚本替换图标/改名"这一步。你 clone 下来后看到的就是完整可编辑的工程。
+
 
 | 项目 | 说明 |
 |---|---|
 | 基础版本 | 开源社区项目 `fathah/hermes-desktop` v0.7.9（MIT） |
-| 定制性质 | 个人 DIY 二次定制，非官方发行版 |
+| 定制性质 | 个人二次定制，非官方发行版 |
 | 目标平台 | Windows 10 1809+ / 11，x64 |
 | 网络要求 | 运行可完全断网；首次构建需联网拉依赖 |
 | 后端 | 内置 Agent + CPython 3.14 + Git Bash + 依赖，网关 `127.0.0.1:8642` |
@@ -131,7 +130,7 @@ python scripts/build-portable.py
 
 ## 版权声明与下架说明
 
-> ⚠️ **本项目为个人 DIY 定制，仅供学习与研究使用，不用于任何商业用途。**
+> ⚠️ **本项目为个人定制，仅供学习与研究使用，不用于任何商业用途。**
 
 - 本项目基于开源社区项目 [fathah/hermes-desktop](https://github.com/fathah/hermes-desktop)（MIT）二次定制，保留其原始版权声明与 [LICENSE](LICENSE)。
 - Agent 后端来自 [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)，其许可条款请自行查阅；商用或对外分发前请确认合规。
